@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '2245443746350276');
+            fbq('init', '1443967551282265');
             fbq('track', 'PageView');
           `}
         </Script>
@@ -55,6 +56,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             width="1"
             style={{ display: "none" }}
             src="https://www.facebook.com/tr?id=2245443746350276&ev=PageView&noscript=1"
+            alt=""
+          />
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=1443967551282265&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
