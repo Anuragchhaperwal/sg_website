@@ -63,16 +63,18 @@ collections, and social links were taken from
 
 ## Catalogue PDF sharing
 
-Visit `/catalogue` directly to upload a PDF (up to 10 MB). The page is not
-linked from the site's navigation. The upload page creates a shareable URL
-using the PDF's filename; it opens the PDF inline in a browser. Duplicate names
-receive a numbered suffix. Uploads are stored in `.data/catalogues` by default;
-set `CATALOGUE_UPLOAD_DIR` to use another directory. The upload page is public,
-so anyone with its URL can upload a PDF.
-
-Visit `/catalogue/manage` to list, copy links for, or delete uploaded
-catalogues. This manager is also unlinked and requires `CATALOGUE_ADMIN_PASSWORD`
-to be set in the server environment. Use a strong password and serve the site
+The catalogue tools are available on the standalone `/catalogue` page, without
+the main site's navigation or footer. Sign in once to generate links for PDFs
+(up to 10 MB) or manage uploaded catalogues. The default username is `admin`;
+optionally set `CATALOGUE_ADMIN_USERNAME` to change it. Set
+`CATALOGUE_ADMIN_PASSWORD_BASE64` to the Base64-encoded password in the server
+environment (or local `.env.local`); Base64 is reversible encoding, not
+encryption, so keep it secret and do not commit it. The legacy
+`CATALOGUE_ADMIN_PASSWORD` setting is also accepted. The page creates
+shareable URLs using each PDF's filename; links open PDFs inline in a browser.
+Duplicate names receive a numbered suffix. `/catalogue/manage` redirects to
+the combined catalogue tools page. Uploads are stored in `.data/catalogues` by
+default; set `CATALOGUE_UPLOAD_DIR` to use another directory. Serve the site
 over HTTPS.
 
 This filesystem storage requires a persistent Node.js server and shared storage

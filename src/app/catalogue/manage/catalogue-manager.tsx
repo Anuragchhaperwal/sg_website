@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import styles from "../catalogue.module.css";
 
 type Catalogue = {
@@ -37,46 +37,67 @@ function responseError(value: unknown, fallback: string) {
     : fallback;
 }
 
-export function CatalogueManager() {
-  const [password, setPassword] = useState("");
+export function CatalogueManager({
+  username,
+  password,
+}: {
+  username: string;
+  password: string;
+}) {
   const [catalogues, setCatalogues] = useState<Catalogue[]>([]);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
 
-  async function handleLogin(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
-    setStatus("");
-    setIsLoading(true);
+  useEffect(() => {
+    let cancelled = false;
 
-    try {
-      const response = await fetch("/api/catalogue", {
-        headers: { Authorization: `Bearer ${password}` },
-      });
-      const result: unknown = await response.json();
-      if (!response.ok) {
-        throw new Error(
-          responseError(result, "Could not load catalogues. Please try again."),
-        );
+    async function loadCatalogues() {
+      setError("");
+      setIsLoading(true);
+      try {
+        const response = await fetch("/api/catalogue", {
+          headers: {
+            Authorization: `Bearer ${password}`,
+            "X-Catalogue-Admin-Username": username,
+          },
+        });
+        const result: unknown = await response.json();
+        if (!response.ok) {
+          throw new Error(
+            responseError(
+              result,
+              "Could not load catalogues. Please try again.",
+            ),
+          );
+        }
+        if (!isCatalogueList(result)) {
+          throw new Error("The catalogue list response was invalid.");
+        }
+        if (!cancelled) {
+          setCatalogues(result.catalogues);
+        }
+      } catch (loadError) {
+        if (!cancelled) {
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Could not load catalogues. Please try again.",
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
       }
-      if (!isCatalogueList(result)) {
-        throw new Error("The catalogue list response was invalid.");
-      }
-      setCatalogues(result.catalogues);
-      setIsAuthenticated(true);
-    } catch (loginError) {
-      setError(
-        loginError instanceof Error
-          ? loginError.message
-          : "Could not load catalogues. Please try again.",
-      );
-    } finally {
-      setIsLoading(false);
     }
-  }
+
+    void loadCatalogues();
+    return () => {
+      cancelled = true;
+    };
+  }, [password, username]);
 
   async function copyCatalogueLink(id: string) {
     const url = new URL(
@@ -104,7 +125,10 @@ export function CatalogueManager() {
     try {
       const response = await fetch(`/api/catalogue/${catalogue.id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${password}` },
+        headers: {
+          Authorization: `Bearer ${password}`,
+          "X-Catalogue-Admin-Username": username,
+        },
       });
       const result: unknown = await response.json();
       if (!response.ok) {
@@ -128,99 +152,59 @@ export function CatalogueManager() {
     }
   }
 
-  function logOut() {
-    setPassword("");
-    setCatalogues([]);
-    setIsAuthenticated(false);
-    setError("");
-    setStatus("");
-  }
-
   return (
     <div className={styles.uploadPanel}>
       <p className={styles.eyebrow}>Private catalogue tools</p>
       <h2 className={styles.panelHeading}>
         Catalogue <em>manager.</em>
       </h2>
-
-      {!isAuthenticated ? (
-        <>
-          <p className={styles.panelDescription}>
-            Enter the admin password to view and manage uploaded catalogues.
-          </p>
-          <form className={styles.form} onSubmit={handleLogin}>
-            <label className={styles.fileField}>
-              <span>Admin password</span>
-              <input
-                autoComplete="current-password"
-                onChange={(event) => setPassword(event.currentTarget.value)}
-                required
-                type="password"
-                value={password}
-              />
-            </label>
-            <button
-              className={styles.submit}
-              disabled={isLoading}
-              type="submit"
-            >
-              {isLoading ? "Checking..." : "Open catalogue list"}
-            </button>
-          </form>
-        </>
+      <div className={styles.managerHeading}>
+        <p className={styles.panelDescription}>
+          {isLoading
+            ? "Loading catalogues..."
+            : `${catalogues.length} ${
+                catalogues.length === 1 ? "catalogue" : "catalogues"
+              } available`}
+        </p>
+      </div>
+      {!isLoading && catalogues.length > 0 ? (
+        <ul className={styles.catalogueList}>
+          {catalogues.map((catalogue) => (
+            <li className={styles.catalogueItem} key={catalogue.id}>
+              <div className={styles.catalogueInfo}>
+                <strong>{catalogue.title}</strong>
+                {catalogue.title !==
+                  catalogue.filename.replace(/\.pdf$/i, "") && (
+                  <span>{catalogue.filename}</span>
+                )}
+                <span>
+                  Uploaded {new Date(catalogue.uploadedAt).toLocaleString()}
+                </span>
+              </div>
+              <div className={styles.catalogueActions}>
+                <button
+                  className={styles.textButton}
+                  onClick={() => copyCatalogueLink(catalogue.id)}
+                  type="button"
+                >
+                  Copy share link
+                </button>
+                <button
+                  className={styles.deleteButton}
+                  disabled={busyId === catalogue.id}
+                  onClick={() => deleteCatalogue(catalogue)}
+                  type="button"
+                >
+                  {busyId === catalogue.id ? "Deleting..." : "Delete"}
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
       ) : (
-        <>
-          <div className={styles.managerHeading}>
-            <p className={styles.panelDescription}>
-              {catalogues.length}{" "}
-              {catalogues.length === 1 ? "catalogue" : "catalogues"} available
-            </p>
-            <button
-              className={styles.textButton}
-              onClick={logOut}
-              type="button"
-            >
-              Log out
-            </button>
-          </div>
-          {catalogues.length > 0 ? (
-            <ul className={styles.catalogueList}>
-              {catalogues.map((catalogue) => (
-                <li className={styles.catalogueItem} key={catalogue.id}>
-                  <div className={styles.catalogueInfo}>
-                    <strong>{catalogue.title}</strong>
-                    {catalogue.title !== catalogue.filename.replace(/\.pdf$/i, "") && (
-                      <span>{catalogue.filename}</span>
-                    )}
-                    <span>
-                      Uploaded{" "}
-                      {new Date(catalogue.uploadedAt).toLocaleString()}
-                    </span>
-                  </div>
-                  <div className={styles.catalogueActions}>
-                    <button
-                      className={styles.textButton}
-                      onClick={() => copyCatalogueLink(catalogue.id)}
-                      type="button"
-                    >
-                      Copy share link
-                    </button>
-                    <button
-                      className={styles.deleteButton}
-                      disabled={busyId === catalogue.id}
-                      onClick={() => deleteCatalogue(catalogue)}
-                      type="button"
-                    >
-                      {busyId === catalogue.id ? "Deleting..." : "Delete"}
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.emptyState}>No catalogues have been uploaded.</p>
-          )}
-        </>
+        !isLoading && (
+          <p className={styles.emptyState}>No catalogues have been uploaded.</p>
+        )
       )}
 
       {error && (

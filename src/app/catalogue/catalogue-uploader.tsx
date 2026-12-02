@@ -8,7 +8,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-export function CatalogueUploader() {
+export function CatalogueUploader({
+  username,
+  password,
+}: {
+  username: string;
+  password: string;
+}) {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [pdfUrl, setPdfUrl] = useState("");
@@ -33,6 +39,10 @@ export function CatalogueUploader() {
     try {
       const response = await fetch("/api/catalogue", {
         method: "POST",
+        headers: {
+          Authorization: `Bearer ${password}`,
+          "X-Catalogue-Admin-Username": username,
+        },
         body: uploadData,
       });
       const result: unknown = await response.json();

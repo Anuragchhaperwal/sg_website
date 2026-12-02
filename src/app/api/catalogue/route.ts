@@ -102,6 +102,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const authError = authorizeCatalogueAdmin(request);
+  if (authError) {
+    return authError;
+  }
+
   const contentLengthHeader = request.headers.get("content-length");
   if (!contentLengthHeader) {
     return Response.json(
