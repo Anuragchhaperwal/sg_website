@@ -60,6 +60,12 @@ export function SiteHeader() {
           >
             Contact
           </Link>
+          <Link
+            href="/blog"
+            aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+          >
+            Blog
+          </Link>
         </nav>
 
         <Link className="header-cta" href="/contact">
@@ -109,6 +115,14 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           Contact
+          <ArrowIcon />
+        </Link>
+        <Link
+          href="/blog"
+          aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+          onClick={() => setMenuOpen(false)}
+        >
+          Blog
           <ArrowIcon />
         </Link>
       </nav>

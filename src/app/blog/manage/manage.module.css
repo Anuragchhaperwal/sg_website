@@ -1,0 +1,392 @@
+.manager {
+  width: min(100%, 76rem);
+  margin: 0 auto;
+}
+
+.loginPanel {
+  display: grid;
+  width: min(100%, 34rem);
+  gap: 1.1rem;
+  margin: 2rem auto 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fbf9f4;
+  box-shadow: 0 1.5rem 4rem rgb(20 18 15 / 22%);
+}
+
+.loginPanel h2,
+.editorHeading h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.loginPanel h2 em {
+  color: #8b7557;
+  font-weight: 400;
+}
+
+.loginPanel > p:not(.eyebrow) {
+  margin: -0.4rem 0 0;
+  color: #68665e;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.loginPanel label,
+.editorPanel > label,
+.twoColumns label,
+.statusField {
+  display: grid;
+  gap: 0.5rem;
+  color: #3a3832;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.loginPanel input,
+.editorPanel input,
+.editorPanel textarea,
+.editorPanel select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem;
+  border: 1px solid rgb(41 40 35 / 20%);
+  border-radius: 0;
+  background: #fffefa;
+  color: #292823;
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.editorPanel textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.loginPanel input:focus-visible,
+.editorPanel input:focus-visible,
+.editorPanel textarea:focus-visible,
+.editorPanel select:focus-visible {
+  outline: 2px solid rgb(139 117 87 / 60%);
+  outline-offset: 2px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  padding: 0 1.2rem;
+  border: 1px solid #292823;
+  background: #292823;
+  color: #fffaf1;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.primaryButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  color: #e4ded2;
+  font-size: 0.76rem;
+}
+
+.toolbar p {
+  margin: 0;
+}
+
+.toolbar button,
+.listHeader button,
+.deleteButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.postList,
+.editorPanel {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: #fbf9f4;
+  color: #292823;
+}
+
+.listHeader,
+.editorHeading,
+.saveRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.listHeader {
+  margin-bottom: 1rem;
+}
+
+.listHeader h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.listHeader button {
+  color: #766043;
+}
+
+.postList ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postList li button {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  padding: 0.8rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #292823;
+  cursor: pointer;
+  text-align: left;
+}
+
+.postList li button:hover,
+.postList li .activePost {
+  border-color: rgb(41 40 35 / 15%);
+  background: #f3efe6;
+}
+
+.postList li strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.postList li span,
+.empty {
+  color: #77736a;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  text-transform: capitalize;
+}
+
+.editorPanel {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.editorHeading {
+  margin-bottom: 0.3rem;
+}
+
+.editorHeading .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.editorHeading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.deleteButton {
+  color: #9a3025;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.coverImageFields {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.coverPreview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgb(41 40 35 / 15%);
+  background: #e9e3d7;
+}
+
+.coverPreviewImage {
+  object-fit: cover;
+}
+
+.imageStatus {
+  margin: 0;
+  color: #77736a;
+  font-size: 0.68rem;
+}
+
+.editorPanel fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.editorPanel legend {
+  margin-bottom: 0.5rem;
+  color: #3a3832;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.editorToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  border: 1px solid rgb(41 40 35 / 18%);
+  border-bottom: 0;
+  background: #f3efe6;
+}
+
+.editorToolbar button {
+  min-height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid rgb(41 40 35 / 15%);
+  background: #fbf9f4;
+  color: #292823;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+}
+
+.editorToolbar button[aria-pressed="true"] {
+  background: #292823;
+  color: #fffaf1;
+}
+
+.editorContent {
+  min-height: 19rem;
+  padding: 0.8rem;
+  border: 1px solid rgb(41 40 35 / 18%);
+  background: #fffefa;
+}
+
+.editorContent :global(.tiptap) {
+  min-height: 17rem;
+  outline: 0;
+  color: #45433c;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.editorContent :global(.tiptap > :first-child) {
+  margin-top: 0;
+}
+
+.editorContent :global(.tiptap a) {
+  color: #766043;
+  text-decoration: underline;
+}
+
+.editorContent :global(.tiptap img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.saveRow {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.statusField {
+  min-width: 10rem;
+  margin-right: auto;
+}
+
+.error,
+.notice {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.error {
+  color: #9a3025;
+}
+
+.notice {
+  color: #456b45;
+}
+
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .postList ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .loginPanel {
+    margin-top: 1rem;
+  }
+
+  .workspace {
+    gap: 0.75rem;
+  }
+
+  .postList ul,
+  .twoColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editorHeading,
+  .saveRow {
+    align-items: flex-start;
+  }
+
+  .saveRow {
+    flex-direction: column;
+  }
+
+  .statusField,
+  .primaryButton {
+    width: 100%;
+  }
+}

@@ -82,6 +82,20 @@ for multiple server instances. On serverless hosting, configure persistent
 object storage instead; local deployment files may not persist between
 deployments or be available to every instance.
 
+## PostgreSQL blog
+
+The public journal is available at `/blog`, with individual published articles
+at `/blog/<slug>`. Manage drafts and published posts at `/blog/manage` using the
+same admin username and password as the catalogue tools.
+
+Create a PostgreSQL database on the hosting account, then run
+[`database/blog-schema.sql`](./database/blog-schema.sql) against it. Configure
+`DATABASE_URL` as a server-side environment variable in MilesWeb, using the
+connection string provided for that database. Do not prefix it with
+`NEXT_PUBLIC_` or commit database credentials. Apply the schema before opening
+the public journal or signing in to the management page. Cover images can use
+an absolute `https://` URL or an image path available from the site.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
