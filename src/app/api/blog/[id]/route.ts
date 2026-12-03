@@ -1,5 +1,10 @@
 import { authorizeCatalogueAdmin } from "@/lib/catalogue-admin-auth";
-import { getBlogPool, parseBlogPostInput } from "@/lib/blog";
+import {
+  type BlogPostRow,
+  getBlogPool,
+  parseBlogPostInput,
+} from "@/lib/blog";
+import type { ResultSetHeader } from "mysql2/promise";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -36,26 +41,23 @@ export async function PUT(request: Request, { params }: RouteContext) {
 
   const { input } = parsed;
   try {
-    const result = await getBlogPool().query(
+    await getBlogPool().execute(
       `UPDATE blog_posts
-          SET title = $2,
-              slug = $3,
-              excerpt = $4,
-              content_html = $5,
-              cover_image_url = $6,
-              author = $7,
-              status = $8,
-              updated_at = NOW(),
+          SET title = ?,
+              slug = ?,
+              excerpt = ?,
+              content_html = ?,
+              cover_image_url = ?,
+              author = ?,
+              updated_at = CURRENT_TIMESTAMP,
               published_at = CASE
-                WHEN $8::varchar = 'draft' THEN NULL
-                WHEN blog_posts.status = 'published' THEN blog_posts.published_at
-                ELSE NOW()
-              END
-        WHERE id = $1
-        RETURNING id, title, slug, excerpt, content_html, cover_image_url, author,
-                  status, created_at, updated_at, published_at`,
+                WHEN ? = 'draft' THEN NULL
+                WHEN status = 'published' THEN published_at
+                ELSE CURRENT_TIMESTAMP
+              END,
+              status = ?
+        WHERE id = ?`,
       [
-        id,
         input.title,
         input.slug,
         input.excerpt,
@@ -63,18 +65,27 @@ export async function PUT(request: Request, { params }: RouteContext) {
         input.coverImageUrl,
         input.author,
         input.status,
+        input.status,
+        id,
       ],
     );
-    if (!result.rows[0]) {
+    const [posts] = await getBlogPool().execute<BlogPostRow[]>(
+      `SELECT id, title, slug, excerpt, content_html, cover_image_url, author,
+              status, created_at, updated_at, published_at
+         FROM blog_posts
+        WHERE id = ?`,
+      [id],
+    );
+    if (!posts[0]) {
       return Response.json({ error: "Blog post not found." }, { status: 404 });
     }
-    return Response.json({ post: result.rows[0] });
+    return Response.json({ post: posts[0] });
   } catch (error) {
     if (
       typeof error === "object" &&
       error !== null &&
       "code" in error &&
-      error.code === "23505"
+      error.code === "ER_DUP_ENTRY"
     ) {
       return Response.json(
         { error: "That URL slug is already in use. Choose another slug." },
@@ -97,11 +108,11 @@ export async function DELETE(request: Request, { params }: RouteContext) {
     return Response.json({ error: "Invalid post ID." }, { status: 400 });
   }
 
-  const result = await getBlogPool().query(
-    "DELETE FROM blog_posts WHERE id = $1 RETURNING id",
+  const [result] = await getBlogPool().execute<ResultSetHeader>(
+    "DELETE FROM blog_posts WHERE id = ?",
     [id],
   );
-  if (!result.rows[0]) {
+  if (result.affectedRows === 0) {
     return Response.json({ error: "Blog post not found." }, { status: 404 });
   }
   return Response.json({ deleted: true });

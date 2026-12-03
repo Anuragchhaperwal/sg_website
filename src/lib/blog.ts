@@ -1,6 +1,10 @@
 import "server-only";
 
-import { Pool } from "pg";
+import {
+  createPool,
+  type Pool,
+  type RowDataPacket,
+} from "mysql2/promise";
 import sanitizeHtml from "sanitize-html";
 
 export type BlogPost = {
@@ -16,6 +20,8 @@ export type BlogPost = {
   updated_at: Date;
   published_at: Date | null;
 };
+
+export type BlogPostRow = BlogPost & RowDataPacket;
 
 export type BlogPostInput = {
   title: string;
@@ -33,12 +39,17 @@ export function getBlogPool() {
   const connectionString = process.env.DATABASE_URL?.trim();
   if (!connectionString) {
     throw new Error(
-      "Blog database is not configured. Set DATABASE_URL in the server environment.",
+      "Blog database is not configured. Set DATABASE_URL to a MySQL connection string in the server environment.",
+    );
+  }
+  if (!/^mysql:\/\//i.test(connectionString)) {
+    throw new Error(
+      "DATABASE_URL must be a MySQL connection string beginning with mysql://.",
     );
   }
 
   if (!pool) {
-    pool = new Pool({ connectionString, max: 5 });
+    pool = createPool(connectionString);
   }
 
   return pool;
@@ -180,7 +191,7 @@ export function parseBlogPostInput(
 }
 
 export async function getPublishedPosts() {
-  const result = await getBlogPool().query<BlogPost>(
+  const [rows] = await getBlogPool().execute<BlogPostRow[]>(
     `SELECT id, title, slug, excerpt, content_html, cover_image_url, author,
             status, created_at, updated_at, published_at
        FROM blog_posts
@@ -188,22 +199,22 @@ export async function getPublishedPosts() {
       ORDER BY published_at DESC, id DESC
       LIMIT 100`,
   );
-  return result.rows.map((post) => ({
+  return rows.map((post) => ({
     ...post,
     content_html: sanitizeBlogHtml(post.content_html),
   }));
 }
 
 export async function getPublishedPost(slug: string) {
-  const result = await getBlogPool().query<BlogPost>(
+  const [rows] = await getBlogPool().execute<BlogPostRow[]>(
     `SELECT id, title, slug, excerpt, content_html, cover_image_url, author,
             status, created_at, updated_at, published_at
        FROM blog_posts
-      WHERE slug = $1 AND status = 'published'
+      WHERE slug = ? AND status = 'published'
       LIMIT 1`,
     [slug],
   );
-  const post = result.rows[0];
+  const post = rows[0];
   return post
     ? { ...post, content_html: sanitizeBlogHtml(post.content_html) }
     : null;

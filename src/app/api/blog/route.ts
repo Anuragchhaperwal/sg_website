@@ -1,9 +1,11 @@
 import { authorizeCatalogueAdmin } from "@/lib/catalogue-admin-auth";
 import {
+  type BlogPostRow,
   getBlogPool,
   parseBlogPostInput,
   sanitizeBlogHtml,
 } from "@/lib/blog";
+import type { ResultSetHeader } from "mysql2/promise";
 
 export async function GET(request: Request) {
   const authError = authorizeCatalogueAdmin(request);
@@ -11,7 +13,7 @@ export async function GET(request: Request) {
     return authError;
   }
 
-  const result = await getBlogPool().query(
+  const [posts] = await getBlogPool().execute<BlogPostRow[]>(
     `SELECT id, title, slug, excerpt, content_html, cover_image_url, author,
             status, created_at, updated_at, published_at
        FROM blog_posts
@@ -19,7 +21,7 @@ export async function GET(request: Request) {
   );
   return Response.json(
     {
-      posts: result.rows.map((post) => ({
+      posts: posts.map((post) => ({
         ...post,
         content_html: sanitizeBlogHtml(post.content_html),
       })),
@@ -48,13 +50,10 @@ export async function POST(request: Request) {
 
   const { input } = parsed;
   try {
-    const result = await getBlogPool().query(
+    const [insertResult] = await getBlogPool().execute<ResultSetHeader>(
       `INSERT INTO blog_posts
         (title, slug, excerpt, content_html, cover_image_url, author, status, published_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7,
-               CASE WHEN $7::varchar = 'published' THEN NOW() ELSE NULL END)
-       RETURNING id, title, slug, excerpt, content_html, cover_image_url, author,
-                 status, created_at, updated_at, published_at`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         input.title,
         input.slug,
@@ -63,15 +62,26 @@ export async function POST(request: Request) {
         input.coverImageUrl,
         input.author,
         input.status,
+        input.status === "published" ? new Date() : null,
       ],
     );
-    return Response.json({ post: result.rows[0] }, { status: 201 });
+    const [posts] = await getBlogPool().execute<BlogPostRow[]>(
+      `SELECT id, title, slug, excerpt, content_html, cover_image_url, author,
+              status, created_at, updated_at, published_at
+         FROM blog_posts
+        WHERE id = ?`,
+      [insertResult.insertId],
+    );
+    if (!posts[0]) {
+      throw new Error("The new blog post could not be loaded after insertion.");
+    }
+    return Response.json({ post: posts[0] }, { status: 201 });
   } catch (error) {
     if (
       typeof error === "object" &&
       error !== null &&
       "code" in error &&
-      error.code === "23505"
+      error.code === "ER_DUP_ENTRY"
     ) {
       return Response.json(
         { error: "That URL slug is already in use. Choose another slug." },
