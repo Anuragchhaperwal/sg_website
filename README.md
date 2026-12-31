@@ -85,12 +85,14 @@ deployments or be available to every instance.
 ## MySQL blog
 
 The public journal is available at `/blog`, with individual published articles
-at `/blog/<slug>`. Manage drafts and published posts at `/blog/manage` using the
-same admin username and password as the catalogue tools.
+at `/blog/<slug>`. Manage drafts and published posts at `/blog/manage`, and edit
+page titles and headings at `/admin/pages`, using the same admin username and
+password as the catalogue tools.
 
 Create a MySQL database and user in MilesWeb, then import
 [`database/blog-schema.sql`](./database/blog-schema.sql) into that database
-using phpMyAdmin. Set `DATABASE_URL` as a server-side environment variable in
+using phpMyAdmin. This schema creates the blog and page-content tables. Set
+`DATABASE_URL` as a server-side environment variable in
 the form `mysql://DB_USER:DB_PASSWORD@DB_HOST:3306/DB_NAME`, replacing each
 placeholder with the values from MilesWeb. Use the TCP host and port shown by
 your hosting panel; for local development, use your local MySQL host and
@@ -99,7 +101,23 @@ prefix the variable with `NEXT_PUBLIC_` or commit credentials. Apply the schema
 before opening the public journal or signing in to the management page. Cover
 images can use an absolute `https://` URL or an image path available from the
 site. Posts from the previous PostgreSQL setup are not migrated; recreate them
-in the blog manager after configuring MySQL.
+in the blog manager after configuring MySQL. Database connections use TLS but
+do not verify the server certificate or hostname. This accepts self-signed
+certificates, but makes the connection vulnerable to interception; use only
+with a trusted database network and prefer certificate verification whenever
+possible.
+
+For an existing database, run
+[`database/add-home-about-content.sql`](./database/add-home-about-content.sql)
+once to add the homepage story heading and subtitle fields. New databases
+created from the updated schema already include them.
+
+The page manager lists the homepage, journal, catalogue tools, contact page,
+and all five collection pages. It updates each page's browser/search title and
+main heading. The homepage entry also edits the Our Story heading and subtitle.
+Changes are stored in MySQL and read by the live pages on request.
+The page manager and other admin endpoints require the configured catalogue
+admin credentials; serve them over HTTPS.
 
 ## Learn More
 

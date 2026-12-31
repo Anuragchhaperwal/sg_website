@@ -9,16 +9,20 @@ import {
   getPublishedPosts,
   getReadingTime,
 } from "@/lib/blog";
+import { getSitePageContent } from "@/lib/page-content";
 import { SiteFooter } from "../site-footer";
 import styles from "./blog.module.css";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Journal | Samdani Marble Group",
-  description:
-    "Ideas, guides, and inspiration for choosing natural stone and flooring materials.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getSitePageContent("journal");
+  return {
+    title: page.title,
+    description:
+      "Ideas, guides, and inspiration for choosing natural stone and flooring materials.",
+  };
+}
 
 function formatDate(value: Date | string | null) {
   if (!value) {
@@ -31,7 +35,9 @@ function formatDate(value: Date | string | null) {
   }).format(new Date(value));
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const page = await getSitePageContent("journal");
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -43,7 +49,7 @@ export default function BlogPage() {
           <div className={styles.heroInner}>
             <p className={styles.eyebrow}>Notes on natural living</p>
             <h1 className={styles.heroTitle} id="blog-heading">
-              The <em>journal.</em>
+              {page.heading}
             </h1>
             <p className={styles.heroDescription}>
               Materials, spaces, and the considered details that bring them

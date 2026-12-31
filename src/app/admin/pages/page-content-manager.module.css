@@ -1,0 +1,406 @@
+.main {
+  min-height: 100svh;
+  padding: 0 clamp(1.25rem, 6vw, 6rem) 5rem;
+  background:
+    radial-gradient(ellipse at 75% 4%, rgb(216 204 181 / 35%), transparent 35rem),
+    #f4f1ea;
+}
+
+.header {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgb(41 40 35 / 15%);
+}
+
+.brand {
+  color: #292823;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.brand em {
+  color: #8b7557;
+  font-weight: 400;
+}
+
+.header > p,
+.intro > p:last-child {
+  color: #68665e;
+  font-size: 0.75rem;
+}
+
+.intro {
+  max-width: 46rem;
+  margin: clamp(3.5rem, 9vw, 7rem) auto 3rem;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: #8b7557;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.intro h1 em,
+.login h2 em {
+  color: #8b7557;
+  font-weight: 400;
+}
+
+.intro > p:last-child {
+  margin: 1.1rem 0 0;
+  line-height: 1.7;
+}
+
+.manager {
+  width: min(100%, 78rem);
+  margin: 0 auto;
+}
+
+.login {
+  display: grid;
+  width: min(100%, 32rem);
+  gap: 1rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fbf9f4;
+  box-shadow: 0 1.5rem 4rem rgb(41 40 35 / 8%);
+}
+
+.login h2,
+.editorHeading h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.login > p:not(.eyebrow) {
+  margin: -0.3rem 0 0.4rem;
+  color: #68665e;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.login label,
+.editor label {
+  display: grid;
+  gap: 0.45rem;
+  color: #3a3832;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.login input,
+.editor input,
+.editor textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border: 1px solid rgb(41 40 35 / 20%);
+  border-radius: 0;
+  background: #fffefa;
+  color: #292823;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.editor textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.primaryButton {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  padding: 0 1.3rem;
+  border: 1px solid #292823;
+  background: #292823;
+  color: #fffaf1;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.primaryButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: #68665e;
+  font-size: 0.76rem;
+}
+
+.toolbar p {
+  margin: 0;
+}
+
+.toolbar button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #62513c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.pageList,
+.editor {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  background: #fbf9f4;
+  box-shadow: 0 1.5rem 4rem rgb(41 40 35 / 5%);
+}
+
+.listHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.listHeading h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.listHeading > span {
+  color: #8b7557;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.pageList ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pageList button {
+  display: grid;
+  width: 100%;
+  min-height: 4.3rem;
+  grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.65rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #292823;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pageList button:hover,
+.pageList button.selected {
+  border-color: rgb(139 117 87 / 26%);
+  background: #f3efe6;
+}
+
+.pageList button:disabled {
+  cursor: wait;
+}
+
+.pageNumber {
+  align-self: start;
+  padding-top: 0.2rem;
+  color: #9b927f;
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+}
+
+.pageLabel {
+  display: grid;
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.pageLabel strong {
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.pageLabel small {
+  overflow: hidden;
+  color: #77746b;
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.editorHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgb(41 40 35 / 14%);
+}
+
+.editorHeading .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.previewLink {
+  flex: 0 0 auto;
+  color: #705d43;
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hint {
+  color: #77746b;
+  font-size: 0.67rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.saveRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.saveNote {
+  max-width: 15rem;
+  margin: 0;
+  color: #77746b;
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.error,
+.notice {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.error {
+  background: #f8e9e5;
+  color: #8d3528;
+}
+
+.notice {
+  background: #e8eee4;
+  color: #36573a;
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .header {
+    min-height: 4.5rem;
+  }
+
+  .header > p {
+    max-width: 8rem;
+    text-align: right;
+  }
+
+  .intro {
+    margin: 3rem auto 2rem;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pageList ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pageList button {
+    min-height: 4.6rem;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    gap: 0.4rem;
+    padding: 0.6rem 0.45rem;
+  }
+
+  .pageList button > span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand {
+    font-size: 1rem;
+  }
+
+  .pageList ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pageList button {
+    min-height: 3.8rem;
+  }
+
+  .editorHeading,
+  .saveRow {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .saveRow {
+    gap: 0.8rem;
+  }
+}

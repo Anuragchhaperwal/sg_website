@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Cormorant_Garamond, Geist } from "next/font/google";
+import { Cormorant_Garamond, Poppins } from "next/font/google";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -30,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${cormorant.variable}`}
+      className={`${poppins.variable} ${cormorant.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>
@@ -66,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             alt=""
           />
         </noscript>
+        <WhatsAppLink />
       </body>
     </html>
   );

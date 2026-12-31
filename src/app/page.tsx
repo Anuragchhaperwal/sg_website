@@ -1,13 +1,22 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { SiteHeader } from "@/components/site-header";
 import { StoneSlideshow } from "@/components/stone-slideshow";
 import { collections } from "@/lib/collections";
+import { getSitePageContent } from "@/lib/page-content";
 import { showcaseSlides } from "@/lib/showcase";
 import { SiteFooter } from "./site-footer";
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getSitePageContent("home");
+  return { title: page.title };
+}
+
+export default async function Home() {
+  const page = await getSitePageContent("home");
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -28,7 +37,7 @@ export default function Home() {
 
           <div className="hero__content">
             <h1 id="hero-heading">
-              Spaces shaped <em>by nature.</em>
+              {page.heading}
             </h1>
             <p className="hero__description">
               Marble and flooring materials for spaces to live in, love,
@@ -86,12 +95,9 @@ export default function Home() {
 
               <div className="about__content">
                 <p className="eyebrow">Welcome to Samdani Marble Group</p>
-                <h2 id="about-heading">
-                  A little of nature, <em>a lot of character.</em>
-                </h2>
+                <h2 id="about-heading">{page.aboutHeading}</h2>
                 <p className="about__lead">
-                  Since 1994, Samdani Marble Group has brought the character of
-                  flooring materials to spaces across India.
+                  {page.aboutSubtitle}
                 </p>
                 <p className="about__copy">
                   Based in Chittorgarh and Kishangarh, Rajasthan, we work with

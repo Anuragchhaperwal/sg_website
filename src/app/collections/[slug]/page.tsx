@@ -5,7 +5,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { SiteHeader } from "@/components/site-header";
+import { getSitePageContent } from "@/lib/page-content";
 import { collections, getCollection } from "@/lib/collections";
+import { isPageContentKey } from "@/lib/page-content-config";
 import { SiteFooter } from "../../site-footer";
 import styles from "./collection.module.css";
 
@@ -27,8 +29,13 @@ export async function generateMetadata({
     return { title: "Collection not found | Samdani Marble Group" };
   }
 
+  if (!isPageContentKey(collection.slug)) {
+    return { title: "Collection not found | Samdani Marble Group" };
+  }
+  const page = await getSitePageContent(collection.slug);
+
   return {
-    title: `${collection.name} | Samdani Marble Group Flooring Materials`,
+    title: page.title,
     description: `${collection.description} ${collection.intro}`,
   };
 }
@@ -53,6 +60,11 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   if (!collection) {
     notFound();
   }
+
+  if (!isPageContentKey(collection.slug)) {
+    notFound();
+  }
+  const page = await getSitePageContent(collection.slug);
 
   const index = collections.findIndex((item) => item.slug === collection.slug);
   const next = collections[(index + 1) % collections.length];
@@ -88,7 +100,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
             </nav>
             <p className={styles.eyebrow}>Collection {collection.number}</p>
             <h1 className={styles.heroTitle} id="collection-heading">
-              {collection.name}
+              {page.heading}
             </h1>
             <p className={styles.heroDescription}>{collection.intro}</p>
             <a className={styles.heroLink} href="#overview">
@@ -106,9 +118,11 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
             <div>
               <p className={styles.sectionLabel}>About the collection</p>
               <h2 className={styles.sectionTitle} id="overview-heading">
-                <Headline text={collection.headline} />
+                <Headline text={page.aboutHeading ?? collection.headline} />
               </h2>
-              <p className={styles.bodyText}>{collection.story}</p>
+              <p className={styles.bodyText}>
+                {page.aboutSubtitle ?? collection.story}
+              </p>
             </div>
 
             <div className={styles.swatchPanel}>

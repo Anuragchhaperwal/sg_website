@@ -2,18 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { SiteHeader } from "@/components/site-header";
+import { getSitePageContent } from "@/lib/page-content";
 import { SiteFooter } from "../site-footer";
 import { ContactInquiryForm } from "./contact-inquiry-form";
 import { ResumeInquiry } from "./resume-inquiry";
 import styles from "./contact.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact Samdani Marble Group | Flooring Materials, Chittorgarh and Kishangarh",
-  description:
-    "Talk with Samdani Marble Group about flooring materials for your next project. Contact our team in Chittorgarh and Kishangarh, Rajasthan.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getSitePageContent("contact");
+  return {
+    title: page.title,
+    description:
+      "Talk with Samdani Marble Group about flooring materials for your next project. Contact our team in Chittorgarh and Kishangarh, Rajasthan.",
+  };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const page = await getSitePageContent("contact");
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -35,7 +41,7 @@ export default function ContactPage() {
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>We&apos;d love to hear from you</p>
               <h1 className={styles.heroTitle} id="contact-heading">
-                Let&apos;s make room for <em>something lasting.</em>
+                {page.heading}
               </h1>
               <p className={styles.heroDescription}>
                 Tell us what you&apos;re imagining. We&apos;ll help you find

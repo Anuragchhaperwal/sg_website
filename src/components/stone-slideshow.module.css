@@ -1,8 +1,8 @@
 .showcase {
   overflow: hidden;
   padding: 8rem 0;
-  background: #1d1b17;
-  color: #f5efe5;
+  background: var(--smg-primary);
+  color: var(--smg-white);
 }
 
 .inner {
@@ -23,7 +23,7 @@
   grid-column: 1 / -1;
   align-items: center;
   gap: 1rem;
-  color: #d8bf99;
+  color: var(--smg-blue-20);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -40,7 +40,7 @@
 .title {
   max-width: 13ch;
   margin: 0;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(3rem, 6vw, 5.8rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -48,14 +48,14 @@
 }
 
 .title em {
-  color: #d8bf99;
+  color: var(--smg-blue-20);
   font-weight: 400;
 }
 
 .intro {
   max-width: 24rem;
   margin: 0;
-  color: #bdb6a9;
+  color: var(--smg-blue-40);
   font-size: 0.9rem;
   line-height: 1.85;
 }
@@ -64,7 +64,7 @@
   position: relative;
   height: clamp(26rem, 58vw, 46rem);
   overflow: hidden;
-  background: #29241e;
+  background: var(--smg-primary);
   touch-action: pan-y;
   user-select: none;
 }
@@ -85,8 +85,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(0deg, rgb(20 18 15 / 78%) 0%, rgb(20 18 15 / 22%) 45%, transparent 70%),
-    linear-gradient(90deg, rgb(20 18 15 / 35%), transparent 55%);
+    linear-gradient(0deg, rgb(24 59 104 / 78%) 0%, rgb(24 59 104 / 22%) 45%, transparent 70%),
+    linear-gradient(90deg, rgb(24 59 104 / 35%), transparent 55%);
   content: "";
   pointer-events: none;
 }
@@ -124,7 +124,7 @@
 }
 
 .space {
-  color: #ddc69f;
+  color: var(--smg-blue-20);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -134,7 +134,7 @@
 .slideTitle {
   max-width: 16ch;
   margin: 0;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(2.4rem, 5.2vw, 4.8rem);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -146,8 +146,8 @@
   align-items: center;
   gap: 0.85rem;
   padding: 0.35rem 0;
-  border-bottom: 1px solid rgb(245 239 229 / 45%);
-  color: #f5efe5;
+  border-bottom: 1px solid rgb(255 255 255 / 45%);
+  color: var(--smg-white);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -162,7 +162,7 @@
 }
 
 .slideLink:hover {
-  border-color: #f5efe5;
+  border-color: var(--smg-white);
 }
 
 .slideLink:hover svg {
@@ -173,7 +173,7 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: #0f0e0c;
+  background: var(--smg-primary);
   opacity: 0;
   pointer-events: none;
 }
@@ -188,14 +188,14 @@
 
 .counter {
   margin: 0;
-  color: #8f887b;
-  font-family: var(--font-display), Georgia, serif;
+  color: var(--smg-blue-40);
+  font-family: var(--smg-heading-font);
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
 
 .counter span {
-  color: #f5efe5;
+  color: var(--smg-white);
   font-size: 1.6rem;
 }
 
@@ -215,7 +215,7 @@
   padding: 0.6rem 0;
   border: 0;
   background: none;
-  color: #8f887b;
+  color: var(--smg-blue-40);
   cursor: pointer;
   font: inherit;
   font-size: 0.68rem;
@@ -227,7 +227,7 @@
 
 .tab:hover,
 .tab[aria-current="true"] {
-  color: #f5efe5;
+  color: var(--smg-white);
 }
 
 .tabTrack {
@@ -235,13 +235,13 @@
   display: block;
   height: 1px;
   overflow: hidden;
-  background: rgb(245 239 229 / 18%);
+  background: rgb(255 255 255 / 18%);
 }
 
 .tabBar {
   position: absolute;
   inset: 0;
-  background: #d8bf99;
+  background: var(--smg-blue-20);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -256,10 +256,10 @@
   width: 3.1rem;
   height: 3.1rem;
   place-items: center;
-  border: 1px solid rgb(245 239 229 / 30%);
+  border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 50%;
   background: transparent;
-  color: #f5efe5;
+  color: var(--smg-white);
   cursor: pointer;
   transition:
     background 200ms ease,
@@ -282,15 +282,15 @@
 }
 
 .button:hover {
-  border-color: #f5efe5;
-  background: #f5efe5;
-  color: #1d1b17;
+  border-color: var(--smg-white);
+  background: var(--smg-white);
+  color: var(--smg-primary);
 }
 
 .button:focus-visible,
 .tab:focus-visible,
 .slideLink:focus-visible {
-  outline: 2px solid #d8bf99;
+  outline: 2px solid var(--smg-blue-20);
   outline-offset: 3px;
 }
 

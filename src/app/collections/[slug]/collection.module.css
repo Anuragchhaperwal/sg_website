@@ -5,8 +5,8 @@
   align-items: flex-end;
   overflow: hidden;
   padding: 10rem 0 6rem;
-  background: #29241e;
-  color: #fffaf1;
+  background: var(--smg-primary);
+  color: var(--smg-white);
 }
 
 .heroImage {
@@ -17,7 +17,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--collection-tone, #8b7557);
+  background: var(--collection-tone, var(--smg-blue-80));
   content: "";
   mix-blend-mode: multiply;
   opacity: 0.55;
@@ -28,8 +28,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgb(29 27 23 / 78%) 0%, rgb(29 27 23 / 40%) 60%, rgb(29 27 23 / 15%) 100%),
-    linear-gradient(0deg, rgb(29 27 23 / 45%), transparent 50%);
+    linear-gradient(90deg, rgb(24 59 104 / 78%) 0%, rgb(24 59 104 / 40%) 60%, rgb(24 59 104 / 15%) 100%),
+    linear-gradient(0deg, rgb(24 59 104 / 45%), transparent 50%);
   content: "";
 }
 
@@ -50,23 +50,23 @@
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-bottom: 2.5rem;
-  color: #d9d1c3;
+  color: var(--smg-blue-20);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
 .breadcrumb a:hover {
-  color: #fffaf1;
+  color: var(--smg-white);
 }
 
 .breadcrumb [aria-current="page"] {
-  color: #ddc69f;
+  color: var(--smg-blue-20);
 }
 
 .eyebrow,
 .sectionLabel {
   margin: 0;
-  color: #d8bf99;
+  color: var(--smg-blue-20);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -76,7 +76,7 @@
 .heroTitle {
   max-width: 12ch;
   margin: 1.3rem 0;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(3.8rem, 8vw, 8rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -86,7 +86,7 @@
 .heroDescription {
   max-width: 32rem;
   margin: 0;
-  color: #e4ded2;
+  color: var(--smg-blue-20);
   font-size: 0.98rem;
   line-height: 1.85;
 }
@@ -110,13 +110,13 @@
 
 .heroLink {
   margin-top: 2rem;
-  border: 1px solid rgb(245 239 229 / 60%);
-  color: #f5efe5;
+  border: 1px solid rgb(255 255 255 / 60%);
+  color: var(--smg-white);
 }
 
 .heroLink:hover {
-  background: #f5efe5;
-  color: #29241e;
+  background: var(--smg-white);
+  color: var(--smg-primary);
 }
 
 .heroLink svg,
@@ -146,13 +146,13 @@
 }
 
 .sectionLabel {
-  color: #8b7557;
+  color: var(--smg-blue-80);
 }
 
 .sectionTitle {
   max-width: 12ch;
   margin: 1.2rem 0;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(3rem, 5vw, 5rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -160,14 +160,14 @@
 }
 
 .sectionTitle em {
-  color: #8b7557;
+  color: var(--smg-blue-80);
   font-weight: 400;
 }
 
 .bodyText {
   max-width: 30rem;
   margin: 0;
-  color: #68665e;
+  color: var(--smg-blue-80);
   font-size: 0.92rem;
   line-height: 1.9;
 }
@@ -196,7 +196,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: #4b4840;
+  color: var(--smg-primary);
   font-size: 0.75rem;
 }
 
@@ -209,7 +209,7 @@
 .paletteChip {
   width: 1.4rem;
   height: 1.4rem;
-  border: 1px solid rgb(41 40 35 / 15%);
+  border: 1px solid rgb(24 59 104 / 15%);
   border-radius: 50%;
 }
 
@@ -225,13 +225,13 @@
 
 .detailCard {
   padding: 2.25rem;
-  border: 1px solid rgb(41 40 35 / 10%);
-  background: #fbf9f4;
+  border: 1px solid rgb(24 59 104 / 10%);
+  background: var(--smg-blue-10);
 }
 
 .detailCard h3 {
   margin: 0 0 1.25rem;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: 1.7rem;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -246,22 +246,22 @@
 
 .detailCard li {
   padding: 0.75rem 0;
-  border-top: 1px solid rgb(41 40 35 / 12%);
-  color: #4b4840;
+  border-top: 1px solid rgb(24 59 104 / 12%);
+  color: var(--smg-primary);
   font-size: 0.85rem;
 }
 
 .ctaCard {
   display: flex;
   flex-direction: column;
-  border-color: #292823;
-  background: #292823;
-  color: #fffaf1;
+  border-color: var(--smg-primary);
+  background: var(--smg-primary);
+  color: var(--smg-white);
 }
 
 .ctaCard p {
   margin: 0 0 2rem;
-  color: #d9d1c3;
+  color: var(--smg-blue-20);
   font-size: 0.85rem;
   line-height: 1.75;
 }
@@ -269,19 +269,19 @@
 .ctaLink {
   align-self: flex-start;
   margin-top: auto;
-  border: 1px solid rgb(245 239 229 / 60%);
-  color: #f5efe5;
+  border: 1px solid rgb(255 255 255 / 60%);
+  color: var(--smg-white);
 }
 
 .ctaLink:hover {
-  background: #f5efe5;
-  color: #29241e;
+  background: var(--smg-white);
+  color: var(--smg-primary);
 }
 
 .more {
   padding: 7rem 0 8rem;
-  border-top: 1px solid rgb(41 40 35 / 10%);
-  background: #f3efe7;
+  border-top: 1px solid rgb(24 59 104 / 10%);
+  background: var(--smg-blue-10);
 }
 
 .moreHeading {
@@ -294,13 +294,13 @@
 }
 
 .nextLink {
-  border: 1px solid #292823;
-  color: #292823;
+  border: 1px solid var(--smg-primary);
+  color: var(--smg-primary);
 }
 
 .nextLink:hover {
-  background: #292823;
-  color: #fffaf1;
+  background: var(--smg-primary);
+  color: var(--smg-white);
 }
 
 .moreList {
@@ -318,13 +318,13 @@
   align-content: start;
   gap: 0.5rem;
   padding: 0 0 1.5rem;
-  border-bottom: 1px solid rgb(41 40 35 / 18%);
-  color: #292823;
+  border-bottom: 1px solid rgb(24 59 104 / 18%);
+  color: var(--smg-primary);
   transition: border-color 180ms ease;
 }
 
 .moreItem:hover {
-  border-color: #8b7557;
+  border-color: var(--smg-blue-80);
 }
 
 .moreSwatch {
@@ -342,20 +342,20 @@
 }
 
 .moreNumber {
-  color: #8b7557;
+  color: var(--smg-blue-80);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.15em;
 }
 
 .moreName {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: 1.6rem;
   letter-spacing: -0.02em;
 }
 
 .moreDescription {
-  color: #68665e;
+  color: var(--smg-blue-80);
   font-size: 0.8rem;
   line-height: 1.6;
 }

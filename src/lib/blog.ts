@@ -49,7 +49,13 @@ export function getBlogPool() {
   }
 
   if (!pool) {
-    pool = createPool(connectionString);
+    pool = createPool({
+      uri: connectionString,
+      ssl: {
+        rejectUnauthorized: false,
+        verifyIdentity: false,
+      },
+    });
   }
 
   return pool;

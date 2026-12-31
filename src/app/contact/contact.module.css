@@ -5,8 +5,8 @@
   align-items: center;
   overflow: hidden;
   padding: 10rem 0 7rem;
-  background: #29241e;
-  color: #fffaf1;
+  background: var(--smg-primary);
+  color: var(--smg-white);
 }
 
 .heroImage {
@@ -18,8 +18,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(29 27 23 / 81%) 0%, rgb(29 27 23 / 47%) 58%, rgb(29 27 23 / 20%) 100%),
-    linear-gradient(0deg, rgb(29 27 23 / 40%), transparent 45%);
+    linear-gradient(90deg, rgb(24 59 104 / 81%) 0%, rgb(24 59 104 / 47%) 58%, rgb(24 59 104 / 20%) 100%),
+    linear-gradient(0deg, rgb(24 59 104 / 40%), transparent 45%);
   content: "";
 }
 
@@ -38,7 +38,7 @@
 .eyebrow,
 .sectionLabel {
   margin: 0;
-  color: #d8bf99;
+  color: var(--smg-blue-20);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -48,7 +48,7 @@
 .heroTitle {
   max-width: 12ch;
   margin: 1.5rem 0 1.4rem;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(4rem, 8.3vw, 8.25rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -56,14 +56,14 @@
 }
 
 .heroTitle em {
-  color: #ddc69f;
+  color: var(--smg-blue-20);
   font-weight: 400;
 }
 
 .heroDescription {
   max-width: 31rem;
   margin: 0;
-  color: #e4ded2;
+  color: var(--smg-blue-20);
   font-size: 0.98rem;
   line-height: 1.85;
 }
@@ -75,8 +75,8 @@
   gap: 1.1rem;
   margin-top: 2rem;
   padding: 0 1.3rem;
-  border: 1px solid rgb(245 239 229 / 60%);
-  color: #f5efe5;
+  border: 1px solid rgb(255 255 255 / 60%);
+  color: var(--smg-white);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -95,8 +95,8 @@
 }
 
 .heroLink:hover {
-  background: #f5efe5;
-  color: #29241e;
+  background: var(--smg-white);
+  color: var(--smg-primary);
 }
 
 .heroLink:hover svg,
@@ -121,13 +121,13 @@
 }
 
 .sectionLabel {
-  color: #8b7557;
+  color: var(--smg-blue-80);
 }
 
 .sectionTitle {
   max-width: 10ch;
   margin: 1.2rem 0 1rem;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(3.2rem, 5vw, 5.2rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -135,14 +135,14 @@
 }
 
 .sectionTitle em {
-  color: #8b7557;
+  color: var(--smg-blue-80);
   font-weight: 400;
 }
 
 .introText {
   max-width: 26rem;
   margin: 0;
-  color: #68665e;
+  color: var(--smg-blue-80);
   font-size: 0.9rem;
   line-height: 1.85;
 }
@@ -151,26 +151,26 @@
   display: grid;
   gap: 0;
   margin-top: 3.5rem;
-  border-top: 1px solid rgb(41 40 35 / 17%);
+  border-top: 1px solid rgb(24 59 104 / 17%);
 }
 
 .contactDetail {
   display: grid;
   gap: 0.45rem;
   padding: 1.2rem 0;
-  border-bottom: 1px solid rgb(41 40 35 / 17%);
-  color: #292823;
+  border-bottom: 1px solid rgb(24 59 104 / 17%);
+  color: var(--smg-primary);
   font-size: 0.92rem;
   line-height: 1.7;
   transition: color 180ms ease;
 }
 
 .contactDetail:hover {
-  color: #766043;
+  color: var(--smg-blue-80);
 }
 
 .detailLabel {
-  color: #777166;
+  color: var(--smg-blue-80);
   font-size: 0.63rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -179,14 +179,14 @@
 
 .formPanel {
   padding: clamp(2rem, 4vw, 3.5rem);
-  border: 1px solid rgb(41 40 35 / 9%);
-  background: #fbf9f4;
-  box-shadow: 0 1.5rem 4rem rgb(43 37 29 / 5%);
+  border: 1px solid rgb(24 59 104 / 9%);
+  background: var(--smg-blue-10);
+  box-shadow: 0 1.5rem 4rem rgb(24 59 104 / 5%);
 }
 
 .formHeading {
   margin: 0 0 0.65rem;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(2.2rem, 3.2vw, 3.15rem);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -195,7 +195,7 @@
 
 .formDescription {
   margin: 0 0 2rem;
-  color: #68665e;
+  color: var(--smg-blue-80);
   font-size: 0.83rem;
   line-height: 1.75;
 }
@@ -215,7 +215,7 @@
   display: grid;
   min-width: 0;
   gap: 0.55rem;
-  color: #3a3832;
+  color: var(--smg-primary);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -225,7 +225,7 @@
 }
 
 .optional {
-  color: #858076;
+  color: var(--smg-blue-80);
   font-size: 0.64rem;
   font-weight: 400;
 }
@@ -235,11 +235,11 @@
 .field textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgb(41 40 35 / 18%);
+  border: 1px solid rgb(24 59 104 / 18%);
   border-radius: 0;
   padding: 0.9rem 0.9rem;
-  background: #fffefa;
-  color: #292823;
+  background: var(--smg-white);
+  color: var(--smg-primary);
   font: inherit;
   font-size: 0.78rem;
   font-weight: 400;
@@ -259,14 +259,14 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #969187;
+  color: var(--smg-blue-80);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: #8b7557;
-  outline: 2px solid rgb(139 117 87 / 18%);
+  border-color: var(--smg-blue-80);
+  outline: 2px solid rgb(70 98 134 / 18%);
   outline-offset: 1px;
 }
 
@@ -278,9 +278,9 @@
   gap: 1rem;
   justify-self: start;
   padding: 0 1.25rem;
-  border: 1px solid #292823;
-  background: #292823;
-  color: #fffaf1;
+  border: 1px solid var(--smg-primary);
+  background: var(--smg-primary);
+  color: var(--smg-white);
   cursor: pointer;
   font-size: 0.66rem;
   font-weight: 600;
@@ -293,19 +293,19 @@
 
 .submit:hover {
   background: transparent;
-  color: #292823;
+  color: var(--smg-primary);
 }
 
 .formNote {
   margin: -0.85rem 0 0;
-  color: #68665e;
+  color: var(--smg-blue-80);
   font-size: 0.72rem;
   line-height: 1.65;
 }
 
 .uploadError {
   margin: -0.85rem 0 0;
-  color: #9a3025;
+  color: var(--smg-error);
   font-size: 0.78rem;
   line-height: 1.6;
 }
@@ -315,9 +315,9 @@
   gap: 0.75rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid rgb(41 40 35 / 18%);
-  background: #fffefa;
-  color: #3a3832;
+  border: 1px solid rgb(24 59 104 / 18%);
+  background: var(--smg-white);
+  color: var(--smg-primary);
   font-size: 0.78rem;
   line-height: 1.6;
 }
@@ -328,7 +328,7 @@
 
 .pdfResult > a {
   overflow-wrap: anywhere;
-  color: #766043;
+  color: var(--smg-blue-80);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -345,7 +345,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #292823;
+  color: var(--smg-primary);
   cursor: pointer;
   font: inherit;
   font-weight: 600;
@@ -363,9 +363,9 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0 1.2rem;
-  border: 1px solid #292823;
-  background: #292823;
-  color: #fffaf1;
+  border: 1px solid var(--smg-primary);
+  background: var(--smg-primary);
+  color: var(--smg-white);
   cursor: pointer;
   font-size: 0.65rem;
   font-weight: 600;
@@ -392,14 +392,14 @@
   max-height: min(90vh, 52rem);
   margin: auto;
   padding: 0;
-  border: 1px solid rgb(41 40 35 / 15%);
-  background: #fbf9f4;
-  color: #292823;
-  box-shadow: 0 1.5rem 5rem rgb(20 18 15 / 28%);
+  border: 1px solid rgb(24 59 104 / 15%);
+  background: var(--smg-blue-10);
+  color: var(--smg-primary);
+  box-shadow: 0 1.5rem 5rem rgb(24 59 104 / 28%);
 }
 
 .resumeDialog::backdrop {
-  background: rgb(20 18 15 / 65%);
+  background: rgb(24 59 104 / 65%);
   backdrop-filter: blur(3px);
 }
 
@@ -415,7 +415,7 @@
 }
 
 .resumeDialog .formHeading em {
-  color: #8b7557;
+  color: var(--smg-blue-80);
   font-weight: 400;
 }
 
@@ -427,9 +427,9 @@
   width: 2.5rem;
   height: 2.5rem;
   place-items: center;
-  border: 1px solid rgb(41 40 35 / 18%);
+  border: 1px solid rgb(24 59 104 / 18%);
   background: transparent;
-  color: #292823;
+  color: var(--smg-primary);
   cursor: pointer;
   font-size: 1.5rem;
   line-height: 1;
@@ -471,8 +471,8 @@
 
   .hero::after {
     background:
-      linear-gradient(90deg, rgb(29 27 23 / 75%), rgb(29 27 23 / 28%)),
-      linear-gradient(0deg, rgb(29 27 23 / 55%), transparent 60%);
+      linear-gradient(90deg, rgb(24 59 104 / 75%), rgb(24 59 104 / 28%)),
+      linear-gradient(0deg, rgb(24 59 104 / 55%), transparent 60%);
   }
 
   .heroInner,

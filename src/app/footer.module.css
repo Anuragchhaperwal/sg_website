@@ -1,6 +1,6 @@
 .footer {
-  background: #272720;
-  color: #f1eade;
+  background: var(--smg-primary);
+  color: var(--smg-white);
 }
 
 .container {
@@ -14,12 +14,12 @@
   justify-content: space-between;
   gap: 2rem;
   padding: 4.75rem 0 3.25rem;
-  border-bottom: 1px solid rgb(233 226 213 / 19%);
+  border-bottom: 1px solid rgb(255 255 255 / 19%);
 }
 
 .eyebrow {
   margin: 0;
-  color: #d8bf99;
+  color: var(--smg-blue-20);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.19em;
@@ -28,7 +28,7 @@
 
 .title {
   margin: 1rem 0 0;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--smg-heading-font);
   font-size: clamp(2.6rem, 4.1vw, 4.4rem);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -36,7 +36,7 @@
 }
 
 .title em {
-  color: #d5bd98;
+  color: var(--smg-blue-20);
   font-weight: 400;
 }
 
@@ -48,8 +48,8 @@
   justify-content: center;
   gap: 1.4rem;
   padding: 0.8rem 1.1rem 0.8rem 1.3rem;
-  border: 1px solid rgb(233 226 213 / 55%);
-  color: #f5efe5;
+  border: 1px solid rgb(255 255 255 / 55%);
+  color: var(--smg-white);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -69,8 +69,8 @@
 }
 
 .cta:hover {
-  background: #f5efe5;
-  color: #272720;
+  background: var(--smg-white);
+  color: var(--smg-primary);
 }
 
 .cta:hover svg {
@@ -120,7 +120,7 @@
 .description {
   max-width: 16rem;
   margin: 1.3rem 0 1.5rem;
-  color: #d0c8ba;
+  color: var(--smg-blue-20);
   font-size: 0.88rem;
   line-height: 1.8;
 }
@@ -136,7 +136,7 @@
   min-height: 2rem;
   align-items: center;
   gap: 0.3rem;
-  color: #eee5d7;
+  color: var(--smg-blue-20);
   font-size: 0.74rem;
   transition: color 180ms ease;
 }
@@ -148,7 +148,7 @@
 }
 
 .socials a:hover {
-  color: #d8bf99;
+  color: var(--smg-blue-20);
 }
 
 .socials a:hover svg {
@@ -161,7 +161,7 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  color: #d0c8ba;
+  color: var(--smg-blue-20);
   font-size: 0.84rem;
   font-style: normal;
   line-height: 1.6;
@@ -169,8 +169,8 @@
 
 .columnTitle {
   margin: 0 0 1.25rem;
-  color: #f2eadc;
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  color: var(--smg-blue-20);
+  font-family: var(--smg-body-font);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -188,7 +188,7 @@
 
 .column a:hover,
 .contactLink:hover {
-  color: #fffaf1;
+  color: var(--smg-white);
 }
 
 .contactLink {
@@ -204,7 +204,7 @@
 }
 
 .contactLabel {
-  color: #bfb29e;
+  color: var(--smg-blue-40);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -217,8 +217,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  border-top: 1px solid rgb(233 226 213 / 19%);
-  color: #c9c0b1;
+  border-top: 1px solid rgb(255 255 255 / 19%);
+  color: var(--smg-blue-40);
   font-size: 0.72rem;
   line-height: 1.6;
 }
@@ -233,7 +233,7 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 0.6rem;
-  color: #f2eadc;
+  color: var(--smg-blue-20);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.12em;
