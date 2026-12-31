@@ -44,7 +44,32 @@ export async function PUT(request: Request) {
   }
 
   try {
-    if ("aboutHeading" in parsed) {
+    if ("footerTitle" in parsed) {
+      await getBlogPool().execute<ResultSetHeader>(
+        {
+          sql: `INSERT INTO site_page_content
+                  (page_key, title, heading, about_heading, about_subtitle,
+                   footer_title, footer_subtitle)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                  title = VALUES(title),
+                  heading = VALUES(heading),
+                  about_heading = VALUES(about_heading),
+                  about_subtitle = VALUES(about_subtitle),
+                  footer_title = VALUES(footer_title),
+                  footer_subtitle = VALUES(footer_subtitle)`,
+          values: [
+            parsed.pageKey,
+            parsed.title,
+            parsed.heading,
+            parsed.aboutHeading,
+            parsed.aboutSubtitle,
+            parsed.footerTitle,
+            parsed.footerSubtitle,
+          ],
+        },
+      );
+    } else if ("aboutHeading" in parsed) {
       await getBlogPool().execute<ResultSetHeader>(
         {
           sql: `INSERT INTO site_page_content
@@ -61,6 +86,26 @@ export async function PUT(request: Request) {
             parsed.heading,
             parsed.aboutHeading,
             parsed.aboutSubtitle,
+          ],
+        },
+      );
+    } else if ("sectionHeading" in parsed) {
+      await getBlogPool().execute<ResultSetHeader>(
+        {
+          sql: `INSERT INTO site_page_content
+                  (page_key, title, heading, contact_heading, contact_subtitle)
+                VALUES (?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                  title = VALUES(title),
+                  heading = VALUES(heading),
+                  contact_heading = VALUES(contact_heading),
+                  contact_subtitle = VALUES(contact_subtitle)`,
+          values: [
+            parsed.pageKey,
+            parsed.title,
+            parsed.heading,
+            parsed.sectionHeading,
+            parsed.sectionSubtitle,
           ],
         },
       );

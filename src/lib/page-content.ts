@@ -16,13 +16,24 @@ type PageContentRow = RowDataPacket & {
   heading: string;
   about_heading: string | null;
   about_subtitle: string | null;
+  contact_heading: string | null;
+  contact_subtitle: string | null;
+  footer_title: string | null;
+  footer_subtitle: string | null;
 };
 
 function mergePageContent(
   page: SitePageContent,
   override?: Pick<
     PageContentRow,
-    "title" | "heading" | "about_heading" | "about_subtitle"
+    | "title"
+    | "heading"
+    | "about_heading"
+    | "about_subtitle"
+    | "contact_heading"
+    | "contact_subtitle"
+    | "footer_title"
+    | "footer_subtitle"
   >,
 ): SitePageContent {
   const merged = {
@@ -35,6 +46,16 @@ function mergePageContent(
       ...merged,
       aboutHeading: override?.about_heading ?? page.aboutHeading,
       aboutSubtitle: override?.about_subtitle ?? page.aboutSubtitle,
+      footerTitle: override?.footer_title ?? page.footerTitle,
+      footerSubtitle: override?.footer_subtitle ?? page.footerSubtitle,
+    };
+  }
+
+  if (page.key === "contact") {
+    return {
+      ...merged,
+      sectionHeading: override?.contact_heading ?? page.sectionHeading,
+      sectionSubtitle: override?.contact_subtitle ?? page.sectionSubtitle,
     };
   }
 
@@ -56,7 +77,8 @@ export async function getSitePageContent(key: PageContentKey) {
   }
 
   const [rows] = await getBlogPool().execute<PageContentRow[]>(
-    `SELECT page_key, title, heading, about_heading, about_subtitle
+    `SELECT page_key, title, heading, about_heading, about_subtitle,
+            contact_heading, contact_subtitle, footer_title, footer_subtitle
        FROM site_page_content
       WHERE page_key = ?
       LIMIT 1`,
@@ -67,7 +89,8 @@ export async function getSitePageContent(key: PageContentKey) {
 
 export async function getAllSitePageContent() {
   const [rows] = await getBlogPool().execute<PageContentRow[]>(
-    `SELECT page_key, title, heading, about_heading, about_subtitle
+    `SELECT page_key, title, heading, about_heading, about_subtitle,
+            contact_heading, contact_subtitle, footer_title, footer_subtitle
        FROM site_page_content`,
   );
   const overrides = new Map(rows.map((row) => [row.page_key, row]));

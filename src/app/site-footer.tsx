@@ -1,10 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
 import { collections } from "@/lib/collections";
+import { getSitePageContent } from "@/lib/page-content";
 import { ArrowIcon } from "@/components/arrow-icon";
 import footerStyles from "./footer.module.css";
 
-export function SiteFooter() {
+function Headline({ text }: { text: string }) {
+  const [lead, accent] = text.split("*");
+
+  return (
+    <>
+      {lead}
+      {accent ? <em>{accent}</em> : null}
+    </>
+  );
+}
+
+export async function SiteFooter() {
+  const page = await getSitePageContent("home");
+
   return (
     <footer className={footerStyles.footer}>
       <div className={footerStyles.container}>
@@ -12,7 +26,9 @@ export function SiteFooter() {
           <div>
             <p className={footerStyles.eyebrow}>Let&apos;s create together</p>
             <h2 className={footerStyles.title}>
-              Made by nature. <em>Made to last.</em>
+              <Headline
+                text={page.footerTitle ?? "Made by nature. *Made to last.*"}
+              />
             </h2>
           </div>
           <a
@@ -42,7 +58,8 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className={footerStyles.description}>
-              Crafting timeless spaces with the beauty of flooring materials.
+              {page.footerSubtitle ??
+                "Crafting timeless spaces with the beauty of flooring materials."}
             </p>
             <nav className={footerStyles.socials} aria-label="Social media">
               <a

@@ -13,6 +13,8 @@ describe("parsePageContentUpdate", () => {
         heading: " Updated heading ",
         aboutHeading: " Our story heading ",
         aboutSubtitle: " Our story subtitle ",
+        footerTitle: " Footer title ",
+        footerSubtitle: " Footer subtitle ",
       }),
     ).toEqual({
       ok: true,
@@ -21,6 +23,8 @@ describe("parsePageContentUpdate", () => {
       heading: "Updated heading",
       aboutHeading: "Our story heading",
       aboutSubtitle: "Our story subtitle",
+      footerTitle: "Footer title",
+      footerSubtitle: "Footer subtitle",
     });
   });
 
@@ -96,6 +100,60 @@ describe("parsePageContentUpdate", () => {
         heading: "World of Whites",
         aboutHeading: "A collection title.",
         aboutSubtitle: "x".repeat(501),
+      }),
+    ).toMatchObject({ ok: false });
+  });
+
+  it("accepts bounded Get in touch content for the contact page", () => {
+    expect(
+      parsePageContentUpdate({
+        pageKey: "contact",
+        title: "Contact title",
+        heading: "Contact hero",
+        sectionHeading: "A good place to *begin.*",
+        sectionSubtitle: "Get in touch with our team.",
+      }),
+    ).toEqual({
+      ok: true,
+      pageKey: "contact",
+      title: "Contact title",
+      heading: "Contact hero",
+      sectionHeading: "A good place to *begin.*",
+      sectionSubtitle: "Get in touch with our team.",
+    });
+
+    expect(
+      parsePageContentUpdate({
+        pageKey: "contact",
+        title: "Contact title",
+        heading: "Contact hero",
+        sectionHeading: "A good place to begin.",
+        sectionSubtitle: "x".repeat(501),
+      }),
+    ).toMatchObject({ ok: false });
+  });
+
+  it("requires bounded footer title and subtitle for the homepage", () => {
+    const homePageContent = {
+      pageKey: "home",
+      title: "Valid title",
+      heading: "Valid heading",
+      aboutHeading: "Our story heading",
+      aboutSubtitle: "Our story subtitle",
+      footerTitle: "Footer title",
+      footerSubtitle: "Footer subtitle",
+    };
+
+    expect(
+      parsePageContentUpdate({
+        ...homePageContent,
+        footerTitle: "x".repeat(181),
+      }),
+    ).toMatchObject({ ok: false });
+    expect(
+      parsePageContentUpdate({
+        ...homePageContent,
+        footerSubtitle: "x".repeat(501),
       }),
     ).toMatchObject({ ok: false });
   });

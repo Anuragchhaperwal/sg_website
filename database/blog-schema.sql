@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS site_page_content (
   heading VARCHAR(180) NOT NULL,
   about_heading VARCHAR(180) NULL,
   about_subtitle VARCHAR(500) NULL,
+  contact_heading VARCHAR(180) NULL,
+  contact_subtitle VARCHAR(500) NULL,
+  footer_title VARCHAR(180) NULL,
+  footer_subtitle VARCHAR(500) NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (page_key)

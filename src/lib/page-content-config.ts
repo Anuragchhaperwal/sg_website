@@ -22,6 +22,10 @@ export type SitePageContent = {
   heading: string;
   aboutHeading?: string;
   aboutSubtitle?: string;
+  sectionHeading?: string;
+  sectionSubtitle?: string;
+  footerTitle?: string;
+  footerSubtitle?: string;
 };
 
 export const sitePages: SitePageContent[] = [
@@ -34,6 +38,9 @@ export const sitePages: SitePageContent[] = [
     aboutHeading: "A little of nature, a lot of character.",
     aboutSubtitle:
       "Since 1994, Samdani Marble Group has brought the character of flooring materials to spaces across India.",
+    footerTitle: "Made by nature. *Made to last.*",
+    footerSubtitle:
+      "Crafting timeless spaces with the beauty of flooring materials.",
   },
   {
     key: "journal",
@@ -56,6 +63,9 @@ export const sitePages: SitePageContent[] = [
     title:
       "Contact Samdani Marble Group | Flooring Materials, Chittorgarh and Kishangarh",
     heading: "Let's make room for something lasting.",
+    sectionHeading: "A good place to *begin.*",
+    sectionSubtitle:
+      "Whether you're choosing a surface for home, planning a larger project, or simply exploring, our team is here to help.",
   },
   {
     key: "world-of-whites",
@@ -120,6 +130,8 @@ export type ParsedPageContentUpdate =
       heading: string;
       aboutHeading: string;
       aboutSubtitle: string;
+      footerTitle: string;
+      footerSubtitle: string;
     }
   | {
       ok: true;
@@ -128,6 +140,14 @@ export type ParsedPageContentUpdate =
       heading: string;
       aboutHeading: string;
       aboutSubtitle: string;
+    }
+  | {
+      ok: true;
+      pageKey: "contact";
+      title: string;
+      heading: string;
+      sectionHeading: string;
+      sectionSubtitle: string;
     }
   | {
       ok: true;
@@ -185,6 +205,40 @@ export function parsePageContentUpdate(value: unknown) {
           `${pageKey === "home" ? "Our story subtitle" : "About the collection subtitle"} is required and must be 500 characters or fewer.`,
       } as const;
     }
+    if (pageKey === "home") {
+      const footerTitle =
+        typeof record.footerTitle === "string"
+          ? record.footerTitle.trim()
+          : "";
+      const footerSubtitle =
+        typeof record.footerSubtitle === "string"
+          ? record.footerSubtitle.trim()
+          : "";
+
+      if (!footerTitle || footerTitle.length > 180) {
+        return {
+          ok: false,
+          error: "Footer title is required and must be 180 characters or fewer.",
+        } as const;
+      }
+      if (!footerSubtitle || footerSubtitle.length > 500) {
+        return {
+          ok: false,
+          error: "Footer subtitle is required and must be 500 characters or fewer.",
+        } as const;
+      }
+
+      return {
+        ok: true,
+        pageKey,
+        title,
+        heading,
+        aboutHeading,
+        aboutSubtitle,
+        footerTitle,
+        footerSubtitle,
+      } as const;
+    }
 
     return {
       ok: true,
@@ -193,6 +247,41 @@ export function parsePageContentUpdate(value: unknown) {
       heading,
       aboutHeading,
       aboutSubtitle,
+    } as const;
+  }
+
+  if (pageKey === "contact") {
+    const sectionHeading =
+      typeof record.sectionHeading === "string"
+        ? record.sectionHeading.trim()
+        : "";
+    const sectionSubtitle =
+      typeof record.sectionSubtitle === "string"
+        ? record.sectionSubtitle.trim()
+        : "";
+
+    if (!sectionHeading || sectionHeading.length > 180) {
+      return {
+        ok: false,
+        error:
+          "Get in touch heading is required and must be 180 characters or fewer.",
+      } as const;
+    }
+    if (!sectionSubtitle || sectionSubtitle.length > 500) {
+      return {
+        ok: false,
+        error:
+          "Get in touch subtitle is required and must be 500 characters or fewer.",
+      } as const;
+    }
+
+    return {
+      ok: true,
+      pageKey,
+      title,
+      heading,
+      sectionHeading,
+      sectionSubtitle,
     } as const;
   }
 

@@ -16,11 +16,19 @@ type PageEntry = {
   heading: string;
   aboutHeading?: string;
   aboutSubtitle?: string;
+  sectionHeading?: string;
+  sectionSubtitle?: string;
+  footerTitle?: string;
+  footerSubtitle?: string;
 };
 
 type PageForm = Pick<PageEntry, "title" | "heading"> & {
   aboutHeading: string;
   aboutSubtitle: string;
+  sectionHeading: string;
+  sectionSubtitle: string;
+  footerTitle: string;
+  footerSubtitle: string;
 };
 
 function getPageForm(page: PageEntry): PageForm {
@@ -29,6 +37,10 @@ function getPageForm(page: PageEntry): PageForm {
     heading: page.heading,
     aboutHeading: page.aboutHeading ?? "",
     aboutSubtitle: page.aboutSubtitle ?? "",
+    sectionHeading: page.sectionHeading ?? "",
+    sectionSubtitle: page.sectionSubtitle ?? "",
+    footerTitle: page.footerTitle ?? "",
+    footerSubtitle: page.footerSubtitle ?? "",
   };
 }
 
@@ -43,17 +55,27 @@ function getResponseError(value: unknown, fallback: string) {
 }
 
 function isPageEntry(value: unknown): value is PageEntry {
+  if (!isRecord(value) || !isPageContentKey(value.key)) {
+    return false;
+  }
+
+  const hasAboutContent =
+    value.key === "home" || isCollectionPageContentKey(value.key);
+  const hasFooterContent = value.key === "home";
   return (
-    isRecord(value) &&
-    isPageContentKey(value.key) &&
     typeof value.name === "string" &&
     typeof value.path === "string" &&
     typeof value.title === "string" &&
     typeof value.heading === "string" &&
-    (value.key !== "home" &&
-      !isCollectionPageContentKey(value.key) ||
+    (!hasAboutContent ||
       (typeof value.aboutHeading === "string" &&
-        typeof value.aboutSubtitle === "string"))
+      typeof value.aboutSubtitle === "string")) &&
+    (!hasFooterContent ||
+      (typeof value.footerTitle === "string" &&
+      typeof value.footerSubtitle === "string")) &&
+    (value.key !== "contact" ||
+      (typeof value.sectionHeading === "string" &&
+        typeof value.sectionSubtitle === "string"))
   );
 }
 
@@ -71,6 +93,10 @@ export function PageContentManager() {
     heading: "",
     aboutHeading: "",
     aboutSubtitle: "",
+    sectionHeading: "",
+    sectionSubtitle: "",
+    footerTitle: "",
+    footerSubtitle: "",
   });
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
@@ -118,20 +144,34 @@ export function PageContentManager() {
   }
 
   function selectPage(page: PageEntry) {
-    if (
+    const hasUnsavedChanges =
       activeKey !== null &&
-      pages.some(
-        (item) =>
-          item.key === activeKey &&
-          (item.title !== form.title ||
-            item.heading !== form.heading ||
-          ((activeKey === "home" ||
-            isCollectionPageContentKey(activeKey)) &&
-              (item.aboutHeading !== form.aboutHeading ||
-                item.aboutSubtitle !== form.aboutSubtitle))),
-      ) &&
-      !window.confirm("Discard your unsaved changes?")
-    ) {
+      pages.some((item) => {
+        if (item.key !== activeKey) {
+          return false;
+        }
+
+        const hasAboutChanges =
+          (activeKey === "home" || isCollectionPageContentKey(activeKey)) &&
+          (item.aboutHeading !== form.aboutHeading ||
+            item.aboutSubtitle !== form.aboutSubtitle ||
+            (activeKey === "home" &&
+              (item.footerTitle !== form.footerTitle ||
+                item.footerSubtitle !== form.footerSubtitle)));
+        const hasContactChanges =
+          activeKey === "contact" &&
+          (item.sectionHeading !== form.sectionHeading ||
+            item.sectionSubtitle !== form.sectionSubtitle);
+
+        return (
+          item.title !== form.title ||
+          item.heading !== form.heading ||
+          hasAboutChanges ||
+          hasContactChanges
+        );
+      });
+
+    if (hasUnsavedChanges && !window.confirm("Discard your unsaved changes?")) {
       return;
     }
     setActiveKey(page.key);
@@ -342,6 +382,76 @@ export function PageContentManager() {
                         required
                         rows={3}
                         value={form.aboutSubtitle}
+                      />
+                    </label>
+                    {activeKey === "home" && (
+                      <>
+                        <label>
+                          Footer title
+                          <span className={styles.hint}>
+                            The main heading shown in the website footer.
+                          </span>
+                          <input
+                            maxLength={180}
+                            onChange={(event) => {
+                              const footerTitle = event.currentTarget.value;
+                              setForm((current) => ({ ...current, footerTitle }));
+                            }}
+                            required
+                            value={form.footerTitle}
+                          />
+                        </label>
+                        <label>
+                          Footer subtitle
+                          <span className={styles.hint}>
+                            The supporting line shown below the footer logo.
+                          </span>
+                          <textarea
+                            maxLength={500}
+                            onChange={(event) => {
+                              const footerSubtitle = event.currentTarget.value;
+                              setForm((current) => ({ ...current, footerSubtitle }));
+                            }}
+                            required
+                            rows={3}
+                            value={form.footerSubtitle}
+                          />
+                        </label>
+                      </>
+                    )}
+                  </>
+                )}
+                {activeKey === "contact" && (
+                  <>
+                    <label>
+                      Get in touch heading
+                      <span className={styles.hint}>
+                        The heading shown below the Get in touch label.
+                      </span>
+                      <input
+                        maxLength={180}
+                        onChange={(event) => {
+                          const sectionHeading = event.currentTarget.value;
+                          setForm((current) => ({ ...current, sectionHeading }));
+                        }}
+                        required
+                        value={form.sectionHeading}
+                      />
+                    </label>
+                    <label>
+                      Get in touch subtitle
+                      <span className={styles.hint}>
+                        The paragraph shown below the Get in touch heading.
+                      </span>
+                      <textarea
+                        maxLength={500}
+                        onChange={(event) => {
+                          const sectionSubtitle = event.currentTarget.value;
+                          setForm((current) => ({ ...current, sectionSubtitle }));
+                        }}
+                        required
+                        rows={3}
+                        value={form.sectionSubtitle}
                       />
                     </label>
                   </>

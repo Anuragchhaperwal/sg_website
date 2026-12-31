@@ -8,6 +8,17 @@ import { ContactInquiryForm } from "./contact-inquiry-form";
 import { ResumeInquiry } from "./resume-inquiry";
 import styles from "./contact.module.css";
 
+function Headline({ text }: { text: string }) {
+  const [lead, accent] = text.split("*");
+
+  return (
+    <>
+      {lead}
+      {accent ? <em>{accent}</em> : null}
+    </>
+  );
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getSitePageContent("contact");
   return {
@@ -63,12 +74,11 @@ export default async function ContactPage() {
             <div className={styles.contactIntro}>
               <p className={styles.sectionLabel}>Get in touch</p>
               <h2 className={styles.sectionTitle} id="inquiry-heading">
-                A good place to <em>begin.</em>
+                <Headline
+                  text={page.sectionHeading ?? "A good place to *begin.*"}
+                />
               </h2>
-              <p className={styles.introText}>
-                Whether you&apos;re choosing a surface for home, planning a
-                larger project, or simply exploring, our team is here to help.
-              </p>
+              <p className={styles.introText}>{page.sectionSubtitle}</p>
 
               <div className={styles.contactDetails}>
                 <a className={styles.contactDetail} href="tel:+917300097005">
